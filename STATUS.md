@@ -81,6 +81,35 @@ fresh in this session, no library, no network requests, no copied game code).
 - Prize: $100 total (1st $20, top 50 paid). max_per_day: 10 submissions.
 - Entries close: 2026-12-02T20:00:00Z (= 3 Des 2026 03:00 WIB).
 - Blind round 1 cutoff: 2026-12-02T02:00:00Z (= 2 Des 2026 09:00 WIB).
-- Bundle location: (kosong — bundle dibuat koordinator/agen utama)
+- Bundle location: `~/workspace/makefun/bundles/best-arcade-game-20261201-2000-v1.tar.gz`
+  (10,187,321 bytes, sha256 `0f90b7cd7fa67f4e950cd6d01123f45c3f254eae99c8b65f2ae017f8b86f4008`)
+
+## Bundle + kit check (koordinator, 2 Des ~03:50 WIB)
+- Bundle v1 dibuat dari kit FRESH (diunduh ulang 2 Des 03:22 WIB): 4 sesi muse-app
+  (builder 3aa3ac92 + koordinator d75470b7 + 2 sesi in-window lain yang menulis file
+  yang dibaca build), `--parent-session` 87f320fc, `--system-prompt`
+  `~/workspace/system/system_prompt.md` (uploaded), `--muse-usage` 4 rows,
+  `--prompt-file` BODY cron (origin scheduled), `--harness muse-app --provider meta
+  --model muse-spark-1.3 --effort default --mcp none`.
+- Kit check dengan bundle v1 (`node cli/makefun.mjs check --repo . --transcripts
+  bundle-v1.tar.gz`): **14 passed, 0 failed, 6 skipped, 5 checked at submission**.
+  Pass: competition_open, snapshot (24 files, 392,651 bytes), license_osi MIT,
+  entrypoint node22, transcripts_present (4 sessions), transcripts_recorded,
+  thinking_wellformed (237 messages), thinking_in_window (234 timestamps),
+  thinking_reproduces **98.6%** (1494/1515 authored, 0 copied), thinking_turns (85),
+  thinking_priced (4 usage records), thinking_revised (main.ts from 2 messages),
+  **transcripts_run_record PASS** (scheduled prompt, system prompt uploaded,
+  instruction files collected, no MCP), thinking_own_work (0 lines from other
+  entries/downloads). Skip: prerequisites, strategy_note, committed_secret
+  (no --dotenv), thinking_committed (entry not signed — see below),
+  thinking_on_task, thinking_fresh (GitHub repo, no beacon). Checked at submission:
+  repo_public, repo_owner, repo_created_after_open, commit_in_repo,
+  duplicate_snapshot — semua sudah diverifikasi independen: repo PUBLIC + About
+  benar, owner.json ter-commit di HEAD, repo dibuat 2026-12-01T20:36:04Z (setelah
+  buka 20:00Z), HEAD 1a3db42 sudah push.
+- CATATAN UNTUK AGEN UTAMA SAAT SUBMIT: hadiah bounty ini di-escrow on-chain,
+  jadi submit HARUS menandatangani entry message dengan wallet akun
+  (`submit --keypair` / signer yang tersimpan) — kalau tidak, thinking_committed
+  gagal di sisi site. Jangan submit tanpa tanda tangan.
 
 ## SIAP SUBMIT — menunggu agen utama
